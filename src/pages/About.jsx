@@ -1,5 +1,5 @@
 import PageBanner from "../components/layout/PageBanner";
-import WhoAmI from "../components/home/WhoAmI";
+import AboutSection from "../components/home/AboutSection";
 import Approach from "../components/home/Approach";
 import HowItWorks from "../components/home/HowItWorks";
 import Testimonials from "../components/home/Testimonials";
@@ -9,7 +9,7 @@ export default function About() {
   return (
     <>
       <PageBanner title="About Us" />
-      <WhoAmI />
+      <AboutSection />
       <Approach />
       <HowItWorks />
       <Testimonials />

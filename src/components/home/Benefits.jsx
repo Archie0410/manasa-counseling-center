@@ -1,5 +1,25 @@
 import { motion } from "framer-motion";
-import { Heart, ShieldCheck } from "lucide-react";
+import { Heart } from "lucide-react";
+import heroTwo from "../../assets/heroTwo.png";
+
+const benefits = [
+  {
+    title: "Emotional Healing Support",
+    desc: "Gentle, structured help to manage anxiety, stress, and overwhelming emotions.",
+  },
+  {
+    title: "Personalized Therapy Plans",
+    desc: "Every session is tailored to your unique challenges and pace.",
+  },
+  {
+    title: "Experienced & Empathetic Experts",
+    desc: "Certified therapists offering deep understanding and expertise.",
+  },
+  {
+    title: "Long-Term Transformation",
+    desc: "Build emotional resilience and clarity that lasts.",
+  },
+];
 
 export default function Benefits() {
   return (
@@ -24,62 +44,39 @@ export default function Benefits() {
         </div>
 
         <div className="mt-20 grid grid-cols-1 md:grid-cols-[1fr_1.6fr] gap-16 items-start">
-          <div className="space-y-10">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-            >
-              <div className="flex items-center gap-2">
-                <Heart className="w-6 h-6 text-[#45494f]" />
-                <h4 className="text-[26px] font-[200] text-[#45494f]">
-                  Compassionate Support
-                </h4>
-              </div>
-              <p className="text-[#0009] text-base font-[200] mt-2">
-                Warm, personalized care designed to make every individual feel
-                seen, heard, and supported.
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              viewport={{ once: true }}
-            >
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="w-6 h-6 text-[#45494f]" />
-                <h4 className="text-[26px] font-[200] text-[#45494f]">
-                  Trusted Expertise
-                </h4>
-              </div>
-              <p className="text-[#594A66]/70 text-sm mt-2">
-                Trusted expertise backed by 15+ years of experience in
-                evidence-based therapy.
-              </p>
-            </motion.div>
-          </div>
-
           <motion.div
-            initial={{ opacity: 0, scale: 0.85 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-            viewport={{ once: true }}
-            className="flex items-center justify-center"
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7 }}
           >
-            <div className="bg-white rounded-2xl shadow-lg border border-[#594A66]/10 px-8 py-10 text-center">
-              <h3 className="text-4xl md:text-[103px] font-[200] text-[#594A66]">
-                15+
-              </h3>
-              <p className="text-[#45494f] text-base font-[500] mt-2">
-                Years of
-                <br />
-                Experience
-              </p>
-            </div>
+            <img
+              src={heroTwo}
+              alt="Therapy Room"
+              className="rounded-3xl w-full h-[600px] md:h-[650px] object-cover"
+            />
           </motion.div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-10">
+            {benefits.map((benefit, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, x: 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.7 }}
+                className="flex items-start gap-6 p-6"
+              >
+                <div className="border-2 border-dotted border-[#A88AD844] rounded-full p-4">
+                  <div className="bg-[#A88AD8] text-white rounded-full p-4 flex items-center justify-center w-20 h-20">
+                    <Heart className="w-7 h-7" />
+                  </div>
+                </div>
+                <div>
+                  <h4 className="text-xl font-[200]">{benefit.title}</h4>
+                  <p className="text-white/80 mt-1">{benefit.desc}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

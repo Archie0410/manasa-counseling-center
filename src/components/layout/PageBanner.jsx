@@ -1,30 +1,35 @@
-import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 
-export default function PageBanner({ title, subtitle, path }) {
+export default function PageBanner({ title, subtitle }) {
   return (
-    <section className="bg-[#594A66] text-white py-20 px-6">
-      <div className="max-w-6xl mx-auto text-center">
-        <h1 className="text-4xl md:text-5xl font-[200]">{title}</h1>
+    <section
+      className={`
+        min-h-[80vh] 
+        pt-[120px] md:pt-[140px] 
+        flex items-center justify-center
+        bg-gradient-to-br from-[#FBF6F2] via-[#E8DFF5] to-[#D1C0E8]
+      `}
+    >
+      <div className="text-center max-w-4xl mx-auto px-4">
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          viewport={{ once: true }}
+          className="text-3xl md:text-[72px] font-[200] text-[#594a66]"
+        >
+          {title}
+        </motion.h1>
         {subtitle && (
-          <p className="mt-4 text-white/70 max-w-2xl mx-auto text-base">
+          <motion.p
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
+            viewport={{ once: true }}
+            className="mt-4 text-[#594A66]/70 text-base md:text-xl"
+          >
             {subtitle}
-          </p>
-        )}
-        {path && (
-          <div className="mt-6 flex items-center justify-center gap-2 text-sm text-white/60">
-            {path.map((item, i) => (
-              <span key={i} className="flex items-center gap-2">
-                {i > 0 && <span>/</span>}
-                {item.href ? (
-                  <Link to={item.href} className="hover:text-white transition">
-                    {item.label}
-                  </Link>
-                ) : (
-                  <span className="text-white">{item.label}</span>
-                )}
-              </span>
-            ))}
-          </div>
+          </motion.p>
         )}
       </div>
     </section>

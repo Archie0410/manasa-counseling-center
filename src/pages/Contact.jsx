@@ -11,7 +11,6 @@ export default function Contact() {
       <PageBanner
         title="Contact"
         subtitle="Explore the areas I specialize in and discover how therapy can support your growth and healing."
-        path={[{ label: "Home", href: "/" }, { label: "Contact" }]}
       />
 
       <div className="max-w-6xl mx-auto py-16 px-6 grid gap-12 md:grid-cols-2">
@@ -28,6 +27,8 @@ export default function Contact() {
               <Mail className="w-5 h-5 text-indigo-600" />
               <span>info@manasacounselingcenter.com</span>
             </div>
+            <div className="flex items-center gap-3" />
+            <div className="flex items-center gap-3" />
           </div>
         </div>
 
